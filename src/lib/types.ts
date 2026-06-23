@@ -1,4 +1,4 @@
-/** Shared domain types for SwitchStatus. */
+/** Shared domain types for SyncMyStatus. */
 
 export type ProviderId = 'slack' | 'teams' | 'gchat';
 

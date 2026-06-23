@@ -5,12 +5,12 @@ import pkg from './package.json';
 // via chrome.scripting (see background) so they only run on demand — not declared here.
 export default defineManifest({
   manifest_version: 3,
-  name: 'SwitchStatus',
+  name: 'SyncMyStatus',
   version: pkg.version,
   description: pkg.description,
   action: {
     default_popup: 'src/popup/index.html',
-    default_title: 'SwitchStatus',
+    default_title: 'SyncMyStatus',
   },
   options_page: 'src/options/index.html',
   background: {

@@ -1,4 +1,4 @@
-# SwitchStatus — One-Click Status Sync Across Slack, Teams & Google Chat
+# SyncMyStatus — One-Click Status Sync Across Slack, Teams & Google Chat
 
 ## Context
 
@@ -202,7 +202,7 @@ interface Connection {
 - **Tokens**: stored in `chrome.storage.local` (extension-sandboxed). See the Security section for the full threat model.
 
 ```
-switch-status/
+sync-my-status/
   manifest.config.ts
   src/
     background/        # service worker orchestrator, token refresh, fan-out
@@ -275,7 +275,7 @@ So the only credential with broad scope (Slack's session token) is one your brow
 ```jsonc
 {
   "manifest_version": 3,
-  "name": "SwitchStatus",
+  "name": "SyncMyStatus",
   "version": "0.1.0",
   "action": { "default_popup": "popup.html" },
   "options_page": "options.html",
@@ -352,9 +352,9 @@ Redirect URI = `chrome.identity.getRedirectURL()` → `https://<extension-id>.ch
 > Write this verbatim to `README.md` at repo root in Step 0. Kept intentionally short — the app's UI carries the rest.
 
 ```markdown
-# SwitchStatus
+# SyncMyStatus
 
-Set your status once, everywhere. SwitchStatus is a browser extension that updates your
+Set your status once, everywhere. SyncMyStatus is a browser extension that updates your
 presence/status across **Slack**, **Microsoft Teams**, and **Google Chat** from a single click —
 including multiple workspaces, with sensible handling when you don't use all three.
 

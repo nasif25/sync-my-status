@@ -1,5 +1,5 @@
 {
-  "name": "switch-status",
+  "name": "sync-my-status",
   "version": "0.1.0",
   "description": "Set your status once, everywhere — Slack, Microsoft Teams & Google Chat from one click.",
   "type": "module",

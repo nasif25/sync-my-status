@@ -128,7 +128,7 @@ export function Popup() {
   return (
     <div className="popup">
       <header className="row between">
-        <h1>SwitchStatus</h1>
+        <h1>SyncMyStatus</h1>
         <button className="icon" title="Options" onClick={() => chrome.runtime.openOptionsPage()}>
           ⚙
         </button>

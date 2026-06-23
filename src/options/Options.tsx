@@ -78,7 +78,7 @@ export function Options() {
 
   return (
     <div className="options">
-      <h1>SwitchStatus — Options</h1>
+      <h1>SyncMyStatus — Options</h1>
 
       <section className="card">
         <h2>Connections</h2>

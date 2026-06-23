@@ -1,6 +1,6 @@
-# SwitchStatus
+# SyncMyStatus
 
-Set your status once, everywhere. SwitchStatus is a browser extension that updates your
+Set your status once, everywhere. SyncMyStatus is a browser extension that updates your
 presence/status across **Slack**, **Microsoft Teams**, and **Google Chat** from a single click —
 including multiple workspaces, with sensible handling when you don't use all three.
 
@@ -18,8 +18,8 @@ Signing on/off or stepping away means updating each app by hand. This does it in
 Requires [Node.js](https://nodejs.org) 20+.
 
 ```bash
-git clone <repo-url> switch-status
-cd switch-status
+git clone <repo-url> sync-my-status
+cd sync-my-status
 npm install
 npm run build      # outputs the loadable extension into ./dist
 ```
@@ -33,7 +33,7 @@ npm run build      # outputs the loadable extension into ./dist
 1. Open `chrome://extensions` (Edge: `edge://extensions`).
 2. Turn on **Developer mode** (top-right).
 3. Click **Load unpacked** and select the `dist/` folder.
-4. Pin the SwitchStatus icon to your toolbar.
+4. Pin the SyncMyStatus icon to your toolbar.
 
 **Firefox**
 1. Open `about:debugging#/runtime/this-firefox`.
