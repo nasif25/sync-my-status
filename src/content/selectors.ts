@@ -14,11 +14,13 @@ export interface GChatSelectors {
   statusMenuTriggers: string[];
   /** ARIA labels (substring, lowercase) for the trigger when matched by accessible name. */
   statusMenuTriggerLabels: string[];
-  /** Menu item that toggles Do Not Disturb on. */
-  dndOnLabels: string[];
-  /** Menu item / control that returns to active/available (DND off). */
-  dndOffLabels: string[];
-  /** Opens the custom-status editor. */
+  /** Menu item for the available/online state ("Automatic — based on chat activity"). */
+  activeLabels: string[];
+  /** Menu item for the away state ("Set as away"). */
+  awayLabels: string[];
+  /** Menu item for Do Not Disturb. */
+  dndLabels: string[];
+  /** Opens the custom-status editor ("Your status"). */
   customStatusLabels: string[];
   /** The text input for custom status. */
   statusTextInputs: string[];
@@ -28,18 +30,24 @@ export interface GChatSelectors {
 
 export const GCHAT_SELECTORS: GChatSelectors = {
   statusMenuTriggers: [
-    'header [role="button"][aria-label*="status" i]',
-    'header [role="button"][aria-label*="available" i]',
+    '[role="button"][aria-label*="status" i]',
     '[data-tooltip*="status" i]',
   ],
-  statusMenuTriggerLabels: ['status', 'available', 'set your status', 'active'],
-  dndOnLabels: ['do not disturb', 'notifications off', 'set as away'],
-  dndOffLabels: ['active', 'available', 'turn off do not disturb', 'clear'],
-  customStatusLabels: ['custom status', 'set a status', 'add a status', 'set status'],
+  // The trigger's accessible name is e.g. "Status: Active, 💭" — match on "status".
+  statusMenuTriggerLabels: ['status:', 'status', 'available'],
+  // Menu items are role=menuitemradio with these visible names. "Automatic" is the
+  // available/online option (avoid plain "active" — it collides with the trigger name).
+  activeLabels: ['automatic', 'based on chat activity'],
+  awayLabels: ['set as away'],
+  dndLabels: ['do not disturb', 'notifications off'],
+  customStatusLabels: ['your status', 'custom status', 'set a status', 'set status'],
   statusTextInputs: [
     'input[aria-label*="status" i]',
     'textarea[aria-label*="status" i]',
     'input[placeholder*="status" i]',
+    '[contenteditable="true"][aria-label*="status" i]',
+    '[role="dialog"] input[type="text"]',
+    '[role="dialog"] textarea',
   ],
   saveLabels: ['save', 'done', 'apply'],
 };
