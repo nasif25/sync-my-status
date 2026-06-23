@@ -1,6 +1,6 @@
 {
   "name": "sync-my-status",
-  "version": "0.1.1",
+  "version": "0.1.4",
   "description": "Set your status once, everywhere — Slack, Microsoft Teams & Google Chat from one click.",
   "type": "module",
   "scripts": {

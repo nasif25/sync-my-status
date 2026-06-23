@@ -69,6 +69,11 @@ button.mini { border: none; padding: 0 6px; font-size: 16px; line-height: 1; }
 .pemoji { font-size: 15px; width: 18px; text-align: center; }
 .plabel { flex: 1; }
 
+.status-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+.status-btn { padding: 12px; font-size: 14px; font-weight: 600; border-radius: 10px; }
+.status-btn.online { border-color: #2e7d32; }
+.status-btn.offline { border-color: var(--line); }
+
 .custom { margin-bottom: 10px; }
 .custom-form { display: flex; gap: 6px; margin-top: 6px; }
 .custom-form input {
