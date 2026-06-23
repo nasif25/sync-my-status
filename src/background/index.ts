@@ -138,3 +138,47 @@ chrome.runtime.onMessage.addListener((msg: RuntimeMessage, _sender, sendResponse
 chrome.runtime.onInstalled.addListener(() => {
   void hydrateFromSyncIfEmpty();
 });
+
+// Passively capture the auth token Teams sends to its Unified Presence Service (UPS).
+// Teams routes requests through a service worker, so page-level fetch patching doesn't
+// work — webRequest sees them regardless. We watch UPS endpoints (presence polling hits
+// them every few seconds) and stash the Authorization header + URL template so the
+// adapter can replay a `forceavailability` call. Covers normal and MCAS-proxied Teams.
+const TEAMS_INITIATOR_HOSTS = new Set([
+  'teams.microsoft.com',
+  'teams.microsoft.com.mcas.ms',
+]);
+chrome.webRequest.onBeforeSendHeaders.addListener(
+  (details) => {
+    let initiatorHost = '';
+    try { initiatorHost = new URL(details.initiator ?? '').hostname.toLowerCase().replace(/\.$/, ''); } catch { /* fall through */ }
+    // Allow null/empty initiator (service worker requests sometimes omit it).
+    if (initiatorHost && !TEAMS_INITIATOR_HOSTS.has(initiatorHost)) return;
+    const auth = details.requestHeaders?.find((h) => h.name.toLowerCase() === 'authorization');
+    if (!auth?.value?.startsWith('Bearer ')) return;
+    let u: URL;
+    try { u = new URL(details.url); } catch { return; }
+    // Only the personal-presence path tells us the right URL template to replay.
+    const marker = '/v1/me/';
+    const idx = u.pathname.indexOf(marker);
+    if (idx === -1) return;
+    const pathPrefix = u.pathname.slice(0, idx + marker.length);
+    void chrome.storage.session.set({
+      teams_presence_capture: {
+        origin: u.origin, // e.g. https://teams.microsoft.com.mcas.ms or https://presence.teams.microsoft.com
+        pathPrefix, // e.g. /ups/noam/v1/me/  or  /v1/me/
+        search: u.search, // MCAS session params (?McasUserAuth=...), empty for normal Teams
+        auth: auth.value, // full "Bearer ..." header
+        at: Date.now(),
+      },
+    });
+  },
+  {
+    urls: [
+      'https://teams.microsoft.com.mcas.ms/ups/*',
+      'https://presence.teams.microsoft.com/*',
+      'https://*.presence.teams.microsoft.com/*',
+    ],
+  },
+  ['requestHeaders', 'extraHeaders'],
+);

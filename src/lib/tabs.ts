@@ -13,7 +13,7 @@ export async function findTab(urlPattern: string): Promise<chrome.tabs.Tab | und
 }
 
 /** Wait until a tab finishes loading (status === 'complete'). */
-function waitForComplete(tabId: number, timeoutMs = 20000): Promise<void> {
+export function waitForComplete(tabId: number, timeoutMs = 20000): Promise<void> {
   return new Promise((resolve, reject) => {
     const timer = setTimeout(() => {
       chrome.tabs.onUpdated.removeListener(listener);
