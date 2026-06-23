@@ -1,0 +1,31 @@
+import { defineManifest } from '@crxjs/vite-plugin';
+import pkg from './package.json';
+
+// MV3 manifest. Google Chat + Slack content scripts are injected programmatically
+// via chrome.scripting (see background) so they only run on demand — not declared here.
+export default defineManifest({
+  manifest_version: 3,
+  name: 'SwitchStatus',
+  version: pkg.version,
+  description: pkg.description,
+  action: {
+    default_popup: 'src/popup/index.html',
+    default_title: 'SwitchStatus',
+  },
+  options_page: 'src/options/index.html',
+  background: {
+    service_worker: 'src/background/index.ts',
+    type: 'module',
+  },
+  permissions: ['storage', 'identity', 'tabs', 'scripting', 'alarms'],
+  host_permissions: [
+    'https://*.slack.com/*',
+    'https://graph.microsoft.com/*',
+    'https://login.microsoftonline.com/*',
+    'https://chat.google.com/*',
+    'https://mail.google.com/*',
+  ],
+  content_security_policy: {
+    extension_pages: "script-src 'self'; object-src 'self'",
+  },
+});

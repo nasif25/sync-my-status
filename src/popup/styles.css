@@ -1,0 +1,104 @@
+:root {
+  --bg: #ffffff;
+  --fg: #1f2329;
+  --muted: #6b7280;
+  --line: #e5e7eb;
+  --accent: #2563eb;
+  --ok: #16a34a;
+  --err: #dc2626;
+  --skip: #9ca3af;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1f2329;
+    --fg: #e8eaed;
+    --muted: #9aa0a6;
+    --line: #33373d;
+    --accent: #5b8cff;
+  }
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font: 13px/1.4 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: var(--fg);
+  background: var(--bg);
+}
+.popup { width: 320px; padding: 12px; }
+
+.row { display: flex; align-items: center; }
+.between { justify-content: space-between; }
+
+h1 { font-size: 15px; margin: 0 0 8px; }
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--fg);
+  border-radius: 8px;
+  padding: 6px 8px;
+}
+button:hover { border-color: var(--accent); }
+button:disabled { opacity: 0.5; cursor: default; }
+button.icon { border: none; font-size: 16px; padding: 2px 6px; }
+button.link { border: none; color: var(--accent); padding: 4px 0; }
+button.mini { border: none; padding: 0 6px; font-size: 16px; line-height: 1; }
+
+.empty { text-align: center; color: var(--muted); padding: 10px 0; }
+.connect-row { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+
+.duration { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; color: var(--muted); }
+.duration select { flex: 1; padding: 5px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); }
+
+.presets {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.preset {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-align: left;
+  padding: 8px;
+}
+.pemoji { font-size: 15px; width: 18px; text-align: center; }
+.plabel { flex: 1; }
+
+.custom { margin-bottom: 10px; }
+.custom-form { display: flex; gap: 6px; margin-top: 6px; }
+.custom-form input {
+  flex: 1; padding: 6px; border-radius: 8px; border: 1px solid var(--line);
+  background: var(--bg); color: var(--fg);
+}
+.custom-form .emoji-in { flex: 0 0 44px; text-align: center; }
+
+.connections { border-top: 1px solid var(--line); padding-top: 8px; display: flex; flex-direction: column; gap: 4px; }
+.conn { display: flex; align-items: center; gap: 8px; padding: 4px 2px; position: relative; }
+.conn.off { opacity: 0.55; }
+.conn-label { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 20px; height: 20px; border-radius: 5px; color: #fff; font-size: 11px; font-weight: 700;
+  flex: 0 0 20px;
+}
+
+.chip { font-size: 12px; width: 16px; text-align: center; }
+.chip.ok { color: var(--ok); }
+.chip.error { color: var(--err); }
+.chip.skipped { color: var(--skip); }
+
+.snooze-menu {
+  position: absolute; right: 26px; top: 24px; z-index: 5;
+  background: var(--bg); border: 1px solid var(--line); border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.18); display: flex; flex-direction: column; min-width: 170px;
+}
+.snooze-menu button { border: none; border-radius: 0; text-align: left; }
+.snooze-menu button:hover { background: var(--line); }
+
+footer { margin-top: 8px; border-top: 1px solid var(--line); padding-top: 6px; }
