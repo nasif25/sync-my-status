@@ -54,13 +54,9 @@ export interface SlackAuth {
 }
 
 export interface TeamsAuth {
-  kind: 'teams-oauth';
-  accessToken: string;
-  refreshToken: string;
-  /** Unix seconds when the access token expires. */
-  expiresAt: number;
-  /** The authenticated user's id/email for display. */
-  account?: string;
+  kind: 'teams-session';
+  /** The authenticated user's id/email for display. Token is read live from Teams tab, not stored. */
+  account: string;
 }
 
 export interface GChatBinding {

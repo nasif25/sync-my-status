@@ -83,8 +83,8 @@ export function Options() {
       <section className="card">
         <h2>Connections</h2>
         <p className="muted">
-          Connect any subset; add or remove anytime. Slack & Google Chat use your existing
-          browser session — make sure you're signed into them in this browser.
+          Connect any subset; add or remove anytime. All providers use your existing browser
+          session — make sure you're signed into them in this browser.
         </p>
         <div className="connect-row">
           {PROVIDERS.map((p) => {
@@ -97,11 +97,6 @@ export function Options() {
             );
           })}
         </div>
-        {!ALL_ADAPTERS.find((a) => a.id === 'teams')!.available() && (
-          <p className="warn">
-            Teams is disabled: no Azure client ID configured in this build (see src/config.ts).
-          </p>
-        )}
 
         <div className="conn-list">
           {connections.length === 0 && <p className="muted">No connections yet.</p>}

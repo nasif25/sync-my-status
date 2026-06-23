@@ -24,9 +24,6 @@ npm install
 npm run build      # outputs the loadable extension into ./dist
 ```
 
-> Using Microsoft Teams? Set your Azure client ID **before** `npm run build` — see
-> [Setup (Microsoft Teams only)](#setup-microsoft-teams-only). Slack and Google Chat need no setup.
-
 ### 2. Load it into your browser
 
 **Chrome / Edge / Brave / Arc / Opera**
@@ -42,19 +39,22 @@ npm run build      # outputs the loadable extension into ./dist
 
 ### 3. Connect your apps
 
-Click the toolbar icon → **Connect** the apps you use. Connect any subset; add or remove
-more anytime. See [Connecting each app](#connecting-each-app) for the per-app sign-in notes.
+Click the toolbar icon → **Options** → **Connect** the apps you use. Make sure you're already
+signed into each app in this browser first. See [Connecting each app](#connecting-each-app).
 
 > **Updating later:** after `git pull` + `npm run build`, click the ↻ refresh icon on the
 > extension card in `chrome://extensions` to load the new build.
 
 ## Connecting each app
 
-- **Microsoft Teams** — click Connect, sign in once via the Microsoft popup. Done.
-  *(Requires a one-time Azure AD client ID baked in at build time — see [Setup (Microsoft Teams only)](#setup-microsoft-teams-only).)*
-- **Slack** — make sure you're signed into Slack **in this browser** (not only the desktop app),
-  then click Connect. All your signed-in workspaces are detected automatically.
-- **Google Chat** — make sure you're signed into Google in this browser, then click Connect.
+All three providers work the same way — no accounts, no app registrations, no setup beyond
+being signed in:
+
+- **Slack** — sign into Slack in this browser (`app.slack.com`), then click Connect. All your
+  signed-in workspaces are detected automatically.
+- **Microsoft Teams** — sign into Teams in this browser (`teams.microsoft.com`), then click
+  Connect. The extension reads your existing session — no Microsoft account popup, no Azure setup.
+- **Google Chat** — sign into Google in this browser, then click Connect.
 
 ## Using it
 
@@ -68,44 +68,18 @@ more anytime. See [Connecting each app](#connecting-each-app) for the per-app si
 
 - **No servers, no accounts, no tracking.** Everything runs in your browser; nothing is sent
   anywhere except directly to Slack/Microsoft/Google when you set a status.
-- Tokens are stored in the browser's extension-sandboxed storage (only this extension can read
-  them). Teams uses a narrowly-scoped permission (presence only). Slack/Google reuse the session
-  you're already signed into — the same credential your open tab already holds.
+- All three providers use session piggyback — the extension reads the auth token your already
+  open browser tab holds and uses it directly. No credentials are created or stored by this
+  extension; removing the connection removes the reference entirely.
 - Each install is independent; it knows nothing about anyone else's setup.
 
 ## Good to know (limitations)
 
-- Slack and Google Chat work by riding your existing logged-in session, so you must be signed into
-  them **in the browser**. If a vendor changes their web app, those two may need an extension update
-  (Teams uses the official API and is unaffected).
+- All three providers work by riding your existing logged-in browser session, so you must be
+  signed into them **in the browser** (not only their desktop apps).
+- If a vendor changes their web app's internal token storage, that provider may need an extension
+  update to keep working. Failures show a clear message pointing you to the right fix.
 - Google Chat sets availability + status text only (no custom emoji yet).
-
-## Setup (Microsoft Teams only)
-
-**Slack and Google Chat need zero setup** — they use your existing browser session. You can skip
-this entire section and still use the extension for those two. Teams is the only one that needs a
-one-time **Azure AD client ID** (a public value, safe to ship), because it uses Microsoft's
-official API.
-
-There's a small ordering catch: the Azure app needs your extension's **redirect URI**, which
-depends on the extension ID — and you only know the ID after loading the extension. So:
-
-1. **Load the extension first** (see [Install](#install)) so it gets an ID. On `chrome://extensions`,
-   copy the extension's **ID**. Your redirect URI is:
-   `https://<extension-id>.chromiumapp.org/`
-   *(Tip: keep the ID stable across reloads by adding a `"key"` to the manifest —
-   see [Chrome docs on extension keys](https://developer.chrome.com/docs/extensions/reference/manifest/key).
-   Otherwise the unpacked ID can change and you'll need to update the Azure redirect URI again.)*
-2. **Register the Azure app** — Azure Portal → *App registrations* → *New registration*:
-   - **Supported account types:** *Accounts in any organizational directory and personal Microsoft accounts*
-   - **Platform:** *Single-page application (SPA)* → **Redirect URI:** the value from step 1
-   - **API permissions (delegated):** `Presence.ReadWrite`, `offline_access`
-3. **Copy the Application (client) ID** from the Azure app's Overview page into
-   [`src/config.ts`](src/config.ts) → `TEAMS_CLIENT_ID`.
-4. **Rebuild and reload:** `npm run build`, then click ↻ on the extension card.
-
-Without a client ID, Teams is simply disabled (the Options page says so) and Slack + Google Chat
-work normally.
 
 ## Develop
 
@@ -115,4 +89,4 @@ work normally.
 
 ## License
 
-MIT
+GPL-3.0

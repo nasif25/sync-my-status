@@ -53,8 +53,8 @@ export function connectionKey(c: Connection): string {
   switch (c.auth.kind) {
     case 'slack-session':
       return `slack:${c.auth.teamId}`;
-    case 'teams-oauth':
-      return `teams:${c.auth.account ?? c.id}`;
+    case 'teams-session':
+      return `teams:${c.auth.account || c.id}`;
     case 'gchat-session':
       return `gchat:${c.auth.accountIndex}`;
   }

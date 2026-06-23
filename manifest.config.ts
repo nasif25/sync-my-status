@@ -20,8 +20,8 @@ export default defineManifest({
   permissions: ['storage', 'identity', 'tabs', 'scripting', 'alarms'],
   host_permissions: [
     'https://*.slack.com/*',
+    'https://teams.microsoft.com/*',
     'https://graph.microsoft.com/*',
-    'https://login.microsoftonline.com/*',
     'https://chat.google.com/*',
     'https://mail.google.com/*',
   ],
